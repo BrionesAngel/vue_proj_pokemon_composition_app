@@ -4,11 +4,12 @@
     interface Props {
         title?: string;
         links: RouterLink[];
+        isSecondary?: boolean;
     }
     defineProps<Props>();
 </script>
 
-<template>
+<template v-if="!$props.isSecondary">
     <nav>
         <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="25" height="25" />
         <span>{{ $props.title }}</span>
@@ -42,7 +43,7 @@ span {
 a {
     margin-right: 5px;
 }
-nav a.router-link-exact-active {
+nav a.router-link-active {
     color: var(--color-text);
 }
 

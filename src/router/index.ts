@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../shared/views/HomeView.vue'
-import AboutView from '../shared/views/AboutView.vue'
+import { pokemonRoute } from '@/pokemons/router/index.ts'
+import HomeView from '@/shared/views/HomeView.vue'
+import AboutView from '@/shared/views/AboutView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -18,7 +19,11 @@ const router = createRouter({
     {
       path: '/counter',
       name: 'counter',
-      component: () => import('../counter/views/CounterView.vue'), 
+      component: () => import('@/counter/views/CounterView.vue'), 
+    },
+    {
+      ...pokemonRoute,
+      name: 'pokemons',
     },
     {
       path: '/:pathMatch(.*)*',
