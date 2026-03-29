@@ -1,14 +1,28 @@
 <script setup lang="ts">
-    import pokemonApi from '../api/pokemonApi.ts';
-    import type { PokemonListResponse } from '../interfaces/pokemons-list-response.ts';
 
-    pokemonApi.get<PokemonListResponse>('/pokemon?limit=45')
-        .then(res => console.log(res.data.results[0].name));
+    import { ref } from 'vue';
+
+    import { getPokemons } from '../helpers/get-pokemons';
+    import type { Pokemon } from '../interfaces';
+
+    const data = await getPokemons();
+
+    const pokemons = ref<Pokemon[]>(data);
+
+    // getPokemons()
+    //     .then((data) => pokemons.value = data);
+    
 </script>
 
 <template>
     <div>
         <h1>Pokemon List</h1>
+
+        <ul>
+            <li v-for="pokemon in pokemons" :key="pokemon.id">
+                {{ pokemon.name }}
+            </li>
+        </ul>
     </div>
 </template>
 

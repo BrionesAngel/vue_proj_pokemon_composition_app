@@ -17,7 +17,13 @@
 <template>
     <NavBar :links="routeLinks" is-secondary></NavBar>
         <div>
-            <RouterView></RouterView>
+            <Suspense>
+                <RouterView></RouterView>
+                <template #fallback>
+                    Loading...
+                </template>
+            </Suspense>
+            
         </div>
     
 </template>
